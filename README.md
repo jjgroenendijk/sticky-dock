@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/logo.svg" width="160" alt="StickyDock logo"></p>
+
 # StickyDock
 
 A tiny menu bar app that stops the macOS Dock from jumping to another display.
