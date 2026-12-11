@@ -11,6 +11,7 @@ APP=build/StickyDock.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+swift scripts/make-icon.swift Resources/logo.svg "$APP/Contents/Resources/AppIcon.icns"
 
 swiftc -O -swift-version 5 \
   -target "$(uname -m)-apple-macos13.0" \
