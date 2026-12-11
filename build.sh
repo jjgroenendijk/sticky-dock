@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds build/StickyDock.app. Pass "install" to also copy it to ~/Applications.
+# Builds build/StickyDock.app. Pass "install" to also copy it to /Applications.
 #
 # Set SIGN_IDENTITY to a real code-signing identity (e.g. "Apple Development: …")
 # so the Accessibility permission survives rebuilds. With the default ad-hoc
@@ -22,8 +22,8 @@ codesign --force --sign "${SIGN_IDENTITY:--}" "$APP"
 echo "Built $APP"
 
 if [[ "${1:-}" == "install" ]]; then
-  mkdir -p ~/Applications
-  rm -rf ~/Applications/StickyDock.app
-  cp -R "$APP" ~/Applications/
-  echo "Installed to ~/Applications/StickyDock.app"
+  mkdir -p /Applications
+  rm -rf /Applications/StickyDock.app
+  cp -R "$APP" /Applications/
+  echo "Installed to /Applications/StickyDock.app"
 fi

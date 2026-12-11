@@ -14,8 +14,8 @@ display is never blocked.
 
 ```sh
 ./build.sh            # builds build/StickyDock.app
-./build.sh install    # also copies it to ~/Applications
-open ~/Applications/StickyDock.app
+./build.sh install    # also copies it to /Applications
+open /Applications/StickyDock.app
 ```
 
 On first launch, grant **Accessibility** permission (System Settings → Privacy &
