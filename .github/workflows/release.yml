@@ -1,0 +1,51 @@
+name: Release
+
+# Every push to main builds the app and publishes it as a new GitHub release.
+# Version: major.minor comes from Resources/Info.plist (CFBundleShortVersionString);
+# the patch number goes up by one for each release (v1.0.0, v1.0.1, …).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26   # Apple Silicon (arm64)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # all tags, to work out the next version
+
+      - name: Work out version
+        id: version
+        run: |
+          base=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+          last=$(git tag -l "v$base.*" --sort=-v:refname | head -1)
+          if [[ -z "$last" ]]; then patch=0; else patch=$(( ${last##*.} + 1 )); fi
+          echo "version=$base.$patch" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$base.$patch"
+
+      - name: Build app
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: ./build.sh
+
+      - name: Package DMG
+        run: scripts/make-dmg.sh build/StickyDock.app "build/StickyDock-${{ steps.version.outputs.version }}.dmg"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "build/StickyDock-$VERSION.dmg" \
+            --target "$GITHUB_SHA" \
+            --title "StickyDock $VERSION" \
+            --generate-notes
