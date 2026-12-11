@@ -10,7 +10,21 @@ except the one you choose, so the Dock stays where it is. (The same applies to t
 left or right edge if your Dock is on the side.) An edge that leads to another
 display is never blocked.
 
-## Build & run
+## Install
+
+Download the latest `StickyDock-x.y.z.dmg` from
+[Releases](https://github.com/jjgroenendijk/sticky-dock/releases/latest), open it and
+drag StickyDock to Applications. Requires an Apple Silicon Mac.
+
+The app is not notarized, so macOS blocks it the first time you open it. Go to
+**System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+Or run this once in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/StickyDock.app
+```
+
+## Build from source
 
 ```sh
 ./build.sh            # builds build/StickyDock.app
@@ -18,7 +32,7 @@ display is never blocked.
 open /Applications/StickyDock.app
 ```
 
-On first launch, grant **Accessibility** permission (System Settings → Privacy &
+On first launch (either way), grant **Accessibility** permission (System Settings → Privacy &
 Security → Accessibility). The app starts working as soon as you grant it.
 
 ## Menu
